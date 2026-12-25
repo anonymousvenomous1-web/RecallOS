@@ -62,3 +62,4 @@ Local-first spaced repetition and linked knowledge graph built with **Astro**, *
 - `POST /api/seed`
 
 All API endpoints return JSON, validate input with Zod, and include CORS headers for future mobile/desktop clients.
+# RecallOS
