@@ -1,0 +1,8 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { KnowledgeGraph } from '../components/islands/KnowledgeGraph';
+---
+
+<AppLayout title="RecallOS: Knowledge Graph" fullBleed>
+  <KnowledgeGraph client:only="react" />
+</AppLayout>

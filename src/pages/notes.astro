@@ -1,0 +1,8 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { NotesStudio } from '../components/islands/NotesStudio';
+---
+
+<AppLayout title="RecallOS: Notes Studio" fullBleed>
+  <NotesStudio client:only="react" />
+</AppLayout>

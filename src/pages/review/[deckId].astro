@@ -1,0 +1,10 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import { ReviewSession } from '../../components/islands/ReviewSession';
+
+const deckId = Astro.params.deckId ?? 'all';
+---
+
+<AppLayout title="RecallOS: Study Session">
+  <ReviewSession client:only="react" deckId={deckId} />
+</AppLayout>

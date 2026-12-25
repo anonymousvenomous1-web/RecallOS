@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import { AppChrome } from '../components/islands/AppChrome';
+
+interface Props {
+  title: string;
+  description?: string;
+  fullBleed?: boolean;
+}
+
+const {
+  title,
+  description = 'RecallOS: local-first spaced repetition and linked knowledge graph.',
+  fullBleed = false,
+} = Astro.props;
+
+const activePath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080506" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-[#080506] text-[#F2EAE5]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-3 focus:py-2 focus:bg-[#7A1026] focus:text-[#F2EAE5] focus:rounded-[4px]"
+    >
+      Skip to main content
+    </a>
+
+    <div class="ambient-wash" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <AppChrome client:load activePath={activePath} />
+
+    <div class="relative z-10 md:pl-[220px] min-h-dvh pb-[76px] md:pb-0">
+      <main
+        id="main-content"
+        class={fullBleed
+          ? 'w-full min-h-dvh'
+          : 'mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12 py-8 md:py-12'}
+      >
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

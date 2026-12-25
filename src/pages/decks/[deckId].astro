@@ -1,0 +1,10 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import { DeckStudio } from '../../components/islands/DeckStudio';
+
+const deckId = Astro.params.deckId ?? '';
+---
+
+<AppLayout title="RecallOS: Deck Studio">
+  <DeckStudio client:only="react" deckId={deckId} />
+</AppLayout>
